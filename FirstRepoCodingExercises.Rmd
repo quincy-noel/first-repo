@@ -17,3 +17,41 @@ source("Setup.R")
 data("knz_bison")
 ```
 
+## Question 1
+```{r}
+knz_bison %>%
+  mutate(observation_age = rec_year-animal_yob)
+```
+
+## Question 2
+```{r}
+filter_by_weight <- function(knz_bison, weight_threshold) {
+  filtered_bison <- knz_bison %>%
+  filter(animal_weight > weight_threshold)
+  return(filtered_bison)
+}
+```
+
+## Question 3
+```{r}
+knz_bison %>%
+  ggplot(aes(x = animal_sex, y = animal_weight)) +
+  geom_boxplot()
+```
+
+```{r}
+knz_bison %>% 
+  levene_test(animal_weight ~ animal_sex)
+```
+
+```{r}
+knz_bison %>%
+  levene_test(log(animal_weight) ~ animal_sex)
+```
+
+```{r}
+knz_bison %>%
+  t.test(animal_weight ~ animal_sex, data = ., na.action = na.omit, var.equal = FALSE, detailed = TRUE)
+```
+
+Based on this Welch's t-test, the small p-value of 6953e-05 suggests a significant difference between weights of male and female bison.
